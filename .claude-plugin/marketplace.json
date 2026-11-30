@@ -1,0 +1,15 @@
+{
+  "name": "joaoprocopio",
+  "description": "João Procópio's skills.",
+  "owner": {
+    "name": "João Procópio",
+    "url": "https://github.com/joaoprocopio"
+  },
+  "plugins": [
+    {
+      "name": "playwright-best-practices",
+      "source": "./",
+      "description": "Rules for writing deterministic, flake-free end-to-end tests with Playwright."
+    }
+  ]
+}
