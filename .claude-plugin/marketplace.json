@@ -7,9 +7,20 @@
   },
   "plugins": [
     {
-      "name": "playwright-best-practices",
+      "name": "playwright",
       "source": "./",
-      "description": "Rules for writing deterministic, flake-free end-to-end tests with Playwright."
+      "strict": false,
+      "skills": ["./skills/playwright"],
+      "description": "Rules for writing deterministic, flake-free end-to-end tests with Playwright.",
+      "homepage": "https://github.com/joaoprocopio/skills"
+    },
+    {
+      "name": "writing",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/writing"],
+      "description": "Principles for clear technical prose: docs, READMEs, reports, PR bodies, commit messages, and comments.",
+      "homepage": "https://github.com/joaoprocopio/skills"
     }
   ]
 }
