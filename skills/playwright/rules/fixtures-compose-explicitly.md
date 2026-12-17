@@ -45,3 +45,19 @@ test("operator opens the dashboard", async ({ page, session }) => {
 Add a `void session;` line only where a linter actually complains, and check that it does before writing it.
 
 Drop the name and the edge disappears with it. The fixture stops running, the test still executes, and the assertion that depended on that state either meets the application's default or reads what another test left behind.
+
+## A spec receives its objects; it never builds them
+
+Every component object and every service reaches the spec as a fixture. The spec never writes `new OrdersPage(page)`, and never imports a module that speaks HTTP.
+
+A fixture declares what its object needs, and the chain runs those dependencies first. An admin page that only opens for a logged-in operator names the operator's session:
+
+```ts
+adminPage: async ({ page, operatorSession: _operatorSession }, use) => {
+  await use(new AdminPage(page));
+},
+```
+
+The spec that builds the object by hand skips that edge. It passes while some other fixture in its destructure happens to plant the same session, and it breaks, or quietly reads the wrong state, the day that fixture goes. The same holds for a service: a function the spec imports and hands a raw request context is a second provisioning path, outside the one fixture that points the suite at its backend.
+
+The one exception is a page the test opens itself, such as a popup or a second browser context. No fixture is bound to it, so the spec wraps it in the component object directly.

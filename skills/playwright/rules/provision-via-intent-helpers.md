@@ -31,10 +31,11 @@ test("customer places an order", async ({ page, api }, testInfo) => {
 });
 ```
 
-Three rules govern the layer. They name **roles**, not folders: where the files live is the adopting project's call.
+Four rules govern the layer. They name **roles**, not folders: where the files live is the adopting project's call.
 
 - **The test never speaks HTTP.** A **service** speaks it; a **helper** says what the test means. Naming the two roles is what makes "tests never call the raw API" a claim a reader can check, instead of a verbal agreement.
 - **Helpers express intent**, such as `createCustomerWithCart` or `provisionRefundScenario`, never endpoints.
+- **The spec receives every service from a fixture.** A new endpoint becomes a method on a service, never a function the spec imports and hands a request context.
 - **A helper receives its service; it never imports one.** The fixture is the only place the two are wired, so pointing the suite at another backend is a change in one file.
 
 ```ts

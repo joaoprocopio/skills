@@ -46,7 +46,7 @@ Ordered by impact: the top rules sustain every rule below them. Read a rule file
 | [journeys-smallest-proof](rules/journeys-smallest-proof.md)           | deciding what one test covers, or splitting a long test                                        |
 | [data-unique-identifiable](rules/data-unique-identifiable.md)         | creating test data, per-worker resources, or anything that depends on the date                 |
 | [provision-via-intent-helpers](rules/provision-via-intent-helpers.md) | preparing data before the UI step, or calling the backend from a test                          |
-| [fixtures-compose-explicitly](rules/fixtures-compose-explicitly.md)   | adding or overriding a fixture                                                                 |
+| [fixtures-compose-explicitly](rules/fixtures-compose-explicitly.md)   | adding or overriding a fixture, or about to construct a component or service in a spec         |
 | [env-parametrize-only](rules/env-parametrize-only.md)                 | reading an environment variable, targeting another environment, or running part of the suite   |
 | [network-no-mocks](rules/network-no-mocks.md)                         | using `page.route()` or `page.clock`, or testing an error path                                 |
 | [cleanup-janitor](rules/cleanup-janitor.md)                           | deleting test data, or writing global setup or teardown                                        |

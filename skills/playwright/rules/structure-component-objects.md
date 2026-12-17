@@ -53,18 +53,20 @@ export class OrderForm {
 }
 ```
 
-The spec then reads as the journey, with no selector in sight:
+The spec receives the route component from a fixture, as [fixtures-compose-explicitly](fixtures-compose-explicitly.md) says, and reads as the journey, with no selector in sight:
 
 ```ts
 // customer-places-order.spec.ts
-const orders = new OrdersPage(page);
-await orders.open(customerId);
-await orders.form().fillAddress("1 Main St");
-await expect(orders.form().root()).toBeVisible();
+test("customer places an order", async ({ ordersPage: orders }) => {
+  await orders.open(customerId);
+  await orders.form().fillAddress("1 Main St");
+  await expect(orders.form().root()).toBeVisible();
+});
 ```
 
-Seven rules govern the layer:
+Eight rules govern the layer:
 
+- **The spec gets route components from fixtures and never constructs one.** The fixture declares what the screen needs to open, such as a logged-in session, and constructing by hand drops that dependency.
 - **A route component takes `Page`; a nested component takes the parent's `Locator`.** The only difference that matters between the two types is that `Page` navigates and `Locator` does not.
 - **The route component owns the URL.** A route change is then fixed in one file, for the same reason the selector moved in here.
 - **Every accessor is a method, with no getters and no fields.** The constructor stores its dependency and each accessor computes on call. That costs nothing, because a `Locator` resolves nothing until it is used, and it removes the trap where a class field initializer runs before the constructor body and sees an unassigned root.
