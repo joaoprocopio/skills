@@ -4,11 +4,7 @@ João Procópio's agent skills.
 
 ## Install
 
-```bash
-npx skills@latest add joaoprocopio/skills
-```
-
-Or, in Claude Code, install them as plugins:
+Install them as Claude Code plugins:
 
 ```
 /plugin marketplace add joaoprocopio/skills
