@@ -4,7 +4,7 @@ This repo holds João Procópio's Claude Code skills and the workflow that compo
 
 ## Rules
 
-- Build for Claude Code. Other harnesses are postponed until the workflow is validated, as `docs/rfcs/0006-other-harnesses.md` records.
+- Build for Claude Code. Other harnesses are postponed until the workflow is validated, as `docs/rfcs/0001-other-harnesses.md` records.
 - Work in a git worktree. Reuse the session's worktree when it has one, and otherwise create one at `.worktrees/branch_name`.
 - Finish every change with an open pull request, and leave it for review. Merge when asked.
 - Write commit messages as Conventional Commits.
