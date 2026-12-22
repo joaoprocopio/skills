@@ -19,3 +19,11 @@ _Avoid_: decision log
 **Pointer**:
 A one-line entry in a repo doc that says when to read another file and where it is.
 _Avoid_: link, reference
+
+**Capability**:
+Something the workflow needs to happen, named without the mechanism, such as "isolate this work".
+_Avoid_: contract, port, role, intent
+
+**Binding**:
+The mechanism that a repo or a person chose for a capability, such as a git worktree for "isolate this work". The pair follows the ports and adapters pattern.
+_Avoid_: adapter, provider, wiring
