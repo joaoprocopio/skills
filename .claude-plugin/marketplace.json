@@ -19,7 +19,7 @@
       "source": "./",
       "strict": false,
       "skills": ["./skills/writing"],
-      "description": "Principles for clear technical prose: docs, READMEs, reports, PR bodies, commit messages, and comments.",
+      "description": "Steps and rules for clear technical prose: docs, READMEs, reports, PR bodies, commit messages, and comments.",
       "homepage": "https://github.com/joaoprocopio/skills"
     }
   ]
