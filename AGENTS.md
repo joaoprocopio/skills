@@ -1,6 +1,6 @@
 # AGENTS.md
 
-This repo holds João Procópio's Claude Code skills and the workflow that composes them.
+This repo holds João Procópio's Claude Code skills, output style, and the workflow that composes them. They ship together as one plugin, `jp`.
 
 ## Rules
 
