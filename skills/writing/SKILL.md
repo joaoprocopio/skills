@@ -7,7 +7,7 @@ description: Steps and rules for clear technical prose in any container, such as
 
 Good technical prose gives a busy reader the point on the first read. Every sentence parses one way, names the real thing, and earns its place.
 
-To write or edit, take the steps in order. To review, take every step except the draft, leave the text as it is, and report each finding as the line, the rule it breaks, and a rewrite.
+To write or edit, take the steps in order. A commit message or a code comment skips [Find the home](#2-find-the-home) and [Order the ideas](#3-order-the-ideas). To review, take every step except the draft, leave the text as it is, and report each finding as the line, the rule it breaks, and a rewrite.
 
 ## 1. Name the reader
 
@@ -25,7 +25,25 @@ A page does one job. When content drifts into another kind, split it and link th
 
 Done when one sentence names the reader, their next action, and the kind of page.
 
-## 2. Draft
+## 2. Find the home
+
+When several maintained pages state one fact, a change updates some of them and leaves the rest wrong. Give each fact one home, the page whose job is to state it, and have every other page link there with at most one line of summary.
+
+Search the repo for each fact you plan to write. When a page already states it, link to that page. When two pages state it, link to the better home and tell the user about the copy.
+
+A PR body or a dated report skips this step. It records one moment and stands alone, so it repeats the facts its reader needs.
+
+Done when each fact in your plan is either new to the repo or a link.
+
+## 3. Order the ideas
+
+List the concepts the text relies on, and note which ones the reader brings. Put the explanation of every other concept before the first passage that relies on it, and define a coined term there. When no order avoids an early mention, keep that mention to the name and a link.
+
+The conclusion still opens the text. State it in words the reader already knows, and let the explanation follow.
+
+Done when no passage relies on a concept that a later one explains.
+
+## 4. Draft
 
 Put the conclusion first, then the reasons, then the detail, so a reader who stops after the first sentence still leaves with the point. Put the common case before the exceptions. Say why, because the reason is the part the reader cannot infer from the code.
 
@@ -50,7 +68,15 @@ Fit the text to its container:
 
 Done when the opening states the point and each paragraph holds one idea in two to four sentences.
 
-## 3. Cut
+## 5. Prove
+
+Check every example that the reader will copy against the current source. Run it, compile it, or take it from a file that the repo already tests. An example that would change a real system counts as one you could not check. When an example shows only the lines that make the point, check the complete version and link to it.
+
+Check that a file count or directory tree in the text matches the repo, and give the command that regenerates it.
+
+Done when each example has passed, or you have told the user that you could not check it and why.
+
+## 6. Cut
 
 Check every sentence against the [sentence rules](#sentence-rules). Check a README, report, or page against the [page rules](#page-rules) too. Rewrite what fails:
 
@@ -169,7 +195,7 @@ A reader navigates by headings, so each one says what its section holds:
 - A verb phrase for a task ("Configure environment variables"), and a noun phrase for a concept.
 - The reader's question in place of the feature's internal name, and a specific phrase in place of "Overview" or "Notes".
 
-Spell out an acronym and define a coined term on first use.
+Spell out an acronym on first use.
 
 ### Lists
 
@@ -184,9 +210,12 @@ The reader copies code and placeholders, so make them correct and obvious:
 - Write units after a space in uppercase (`64 KB`, `200 ms`), and seconds bare (`30s`).
 - Put paths, identifiers, extensions, and short snippets in `inline code`.
 - Use **bold** for a UI element or a critical fact. Bold that only adds tone signals a weak sentence, so rewrite the sentence.
-- Make link text name the destination ("the [config reference](...)"), and link the canonical page in place of restating it.
-- Check that a file count or directory tree in the text matches the repo, and give the command that regenerates it.
+- Make link text name the destination ("the [config reference](...)").
 
 ### Markdown source
 
 Write one paragraph per line and let the editor wrap it. Put one blank line before a heading and around a code block, and let headings, not horizontal rules, separate sections.
+
+## Sources
+
+Find the home, Order the ideas, and Prove adapt ideas from Matt Pocock's [perfect-docs](https://github.com/mattpocock/skills/tree/main/skills/in-progress/perfect-docs), a skill for the documentation site of a library.
