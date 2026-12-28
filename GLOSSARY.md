@@ -4,6 +4,14 @@ João Procópio's agent skills, and the workflow built from them.
 
 ## Language
 
+**Owner**:
+João Procópio, who maintains this repo and decides when engineers need conflicting things from the workflow.
+_Avoid_: maintainer, author
+
+**Engineer**:
+A person who drives a piece of work with the workflow, and can judge whether the evidence shows that the work is done. Judgment sets the limit, not job title or seniority. The owner is also an engineer.
+_Avoid_: user, developer, technical person
+
 **Repo doc**:
 A Markdown file an agent reads to work in this repo, such as `README.md`, `AGENTS.md`, `CLAUDE.md`, or a file under `docs/`. Skills and their rule files are not repo docs.
 _Avoid_: documentation, docs (when the skills are not meant)
